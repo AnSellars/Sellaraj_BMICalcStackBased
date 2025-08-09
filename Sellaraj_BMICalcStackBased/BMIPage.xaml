@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sellaraj_BMICalculatorStackBased.BMIPage">
+
+    <Grid RowDefinitions="*,*"
+          ColumnDefinitions="*,*"
+          RowSpacing="16"
+          ColumnSpacing="10"
+          x:Name="BMIgrid">
+
+        
+        <Label BackgroundColor="AliceBlue"
+               FontSize="Large"
+               x:Name="BMILabel"
+               TextColor="Black"
+               HorizontalTextAlignment="Center"
+               Margin="10"
+               Grid.Row="0"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"
+        />
+        <Label BackgroundColor="AliceBlue"
+               FontSize="Medium"
+               x:Name="CalcLabel"
+               TextColor="Black"
+               HorizontalTextAlignment="Center"
+               Margin="80"
+               Grid.Row="0"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"
+        />
+        
+        <Button BackgroundColor="Navy"
+        Grid.Row="4"
+        Grid.Column="0"
+        CornerRadius="50"
+        Text="Back to Input"
+        TextColor="White"
+        FontSize="Large"
+        Clicked="InputBtn_Clicked"
+        x:Name="InputBtn"/>
+        <Button BackgroundColor="Navy"
+        Grid.Row="4"
+        Grid.Column="1"
+        CornerRadius="50"
+        Text="See Health Recomendations"
+        TextColor="White"
+        FontSize="Large"
+        Clicked="RecomendationsBtn_Clicked"
+        x:Name="RecBtn"/>
+    </Grid>
+</ContentPage>

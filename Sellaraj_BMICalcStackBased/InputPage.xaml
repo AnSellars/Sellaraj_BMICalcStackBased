@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sellaraj_BMICalculatorStackBased.InputPage">
+
+    <ScrollView>
+        <Grid RowDefinitions="*,3*,2*,2*,*"
+              ColumnDefinitions="*,*"
+              RowSpacing="16"
+              ColumnSpacing="10"
+              x:Name="grid">
+            <Label x:Name="BMICalcLabel"
+               FontSize="Large"
+               VerticalOptions="Center"
+               HorizontalOptions="Start"
+               Padding="16,0,0,0"
+               Grid.Row="0"
+               Grid.ColumnSpan="2"
+               Text="BMI Calculator"/>
+            <Frame BorderColor="Gray" HeightRequest="500" WidthRequest="*"
+                CornerRadius="10" Grid.Row="1" Grid.Column="0">
+                <Image Source="male.png" Grid.Row="1" Grid.Column="0" Scale="1.15">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="MaleTapped"
+                  NumberOfTapsRequired="1" Buttons="Primary"  />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Frame>
+            <Frame BorderColor="Gray" HeightRequest="500" WidthRequest="*"
+                CornerRadius="10" Grid.Row="1" Grid.Column="1">
+                <Image Source="female.png" Grid.Row="1" Grid.Column="1" Scale=".7">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="FemaleTapped"
+                      NumberOfTapsRequired="1" Buttons="Primary" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Frame>
+            <Label x:Name="WeightLabel"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   FontSize="Large"
+                   Grid.Row="2" Grid.ColumnSpan="2"
+                   Text="Weight (lbs)"/>
+            <Slider x:Name="WeightSlider" 
+                    Value="90"
+                    Minimum="0" 
+                    Maximum="300" 
+                    Grid.Row="2" 
+                    Grid.ColumnSpan="2"
+                    ValueChanged="OnWeightSliderChanged"
+                    Margin="50"/>
+            <Label x:Name="PoundsLabel"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               FontSize="Large"
+               Grid.Row="2" Grid.ColumnSpan="2"
+               Text="{Binding x:DataType='Slider',
+                              Source={x:Reference WeightSlider},
+                              Path=Value,
+                              StringFormat='{0:F0}'}"/>
+            <Label x:Name="HeightLabel"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   FontSize="Large"
+                   Grid.Row="3" Grid.ColumnSpan="2"
+                   Text="Height (inches)"/>
+            <Slider x:Name="HeightSlider" 
+                    Value="50"
+                    Minimum="0" 
+                    Maximum="100" 
+                    Grid.Row="3" 
+                    Grid.ColumnSpan="2"
+                    ValueChanged="OnHeightSliderChanged"
+                    Margin="50"/>
+            <Label x:Name="InchesLabel"
+                   HorizontalOptions="Center"
+                   VerticalOptions="End"
+                   FontSize="Large"
+                   Grid.Row="3" Grid.ColumnSpan="2"
+                   Text="{Binding x:DataType='Slider',
+                  Source={x:Reference HeightSlider},
+                  Path=Value,
+                  StringFormat='{0:F0}'}"/>
+            <Button BackgroundColor="Navy"
+                    Grid.Row="4"
+                    Grid.ColumnSpan="2"
+                    CornerRadius="50"
+                    Text="Calculate your BMI"
+                    TextColor="White"
+                    FontSize="Large"
+                    Clicked="BtnCalculateBMI_Clicked"
+                    x:Name="CalcBtn"/>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
